@@ -101,7 +101,7 @@ h1 {
 
 
 
-/* ---------- FoodTable ---------- */
+/* ---------- FOODTABLE ---------- */
 table {
   border-collapse: collapse;
   margin: 20px auto; /* Center the table horizontally */
@@ -147,7 +147,7 @@ button:hover {
 
 
 
-/* ---------- Profile ---------- */
+/* ---------- PROFILE ---------- */
 /* General container styling */
 .container {
   font-family: Arial, sans-serif;
@@ -223,5 +223,112 @@ button:hover {
 
 
 
+/* ---------- STATS ---------- */
+.stats-container {
+  padding: 24px;
+}
 
+.button-container {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+}
 
+.view-button {
+  padding: 8px 16px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+}
+
+.view-button.active {
+  background-color: #3b82f6;
+  color: white;
+}
+
+.view-button.inactive {
+  background-color: #e5e7eb;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.stats-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.card-header {
+  padding: 16px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+.card-content {
+  padding: 16px;
+}
+
+.donut-container {
+  height: 256px;
+  position: relative;
+}
+
+.donut-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.donut-value {
+  font-size: 1.875rem;
+  font-weight: bold;
+}
+
+.donut-label {
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.stat-label {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin: 0 0 4px 0;
+}
+
+.stat-value {
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin: 0;
+}
+
+.graph-container {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 16px;
+  margin-top: 24px;
+}
+
+.error-message {
+  padding: 16px;
+  color: #ef4444;
+  text-align: center;
+}

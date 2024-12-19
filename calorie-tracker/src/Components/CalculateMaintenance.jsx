@@ -1,7 +1,6 @@
 import React, { useState } from "react";
-import "../App.css"; // Import the CSS file
 
-const CalculateMaintenance = () => {
+const CalculateMaintenance = ({ setMaintenanceCalories }) => {
     const [selectedSex, setSelectedSex] = useState("Male");
     const [selectedHeightUnit, setSelectedHeightUnit] = useState("Feet");
     const [selectedWeightUnit, setSelectedWeightUnit] = useState("Pounds");
@@ -9,21 +8,17 @@ const CalculateMaintenance = () => {
     const [heightFeet, setHeightFeet] = useState("");
     const [heightInches, setHeightInches] = useState("");
     const [weight, setWeight] = useState("");
-    const [maintenanceCalories, setMaintenanceCalories] = useState(null);
+    const [localMaintenanceCalories, setLocalMaintenanceCalories] = useState(null);
 
-    // Calculate maintenance calories based on the Mifflin-St Jeor equation
     const calculateMaintenanceCalories = () => {
-        // Convert height to centimeters
         let heightInCm = selectedHeightUnit === "Feet" ? 
             (parseFloat(heightFeet) * 30.48) + (parseFloat(heightInches) * 2.54) : 
             parseFloat(heightFeet) * 100;
 
-        // Convert weight to kilograms
         let weightInKg = selectedWeightUnit === "Pounds" ? 
             parseFloat(weight) * 0.453592 : 
             parseFloat(weight);
 
-        // Mifflin-St Jeor equation
         let bmr;
         if (selectedSex === "Male") {
             bmr = 10 * weightInKg + 6.25 * heightInCm - 5 * parseInt(age) + 5;
@@ -31,17 +26,14 @@ const CalculateMaintenance = () => {
             bmr = 10 * weightInKg + 6.25 * heightInCm - 5 * parseInt(age) - 161;
         }
 
-        // Assuming activity factor of 1.2 (sedentary), you can adjust based on input
         const maintenance = bmr * 1.2;
-
-        setMaintenanceCalories(maintenance.toFixed(2)); // Show result with two decimal places
+        
+        setLocalMaintenanceCalories(maintenance.toFixed(2));
+        setMaintenanceCalories(maintenance.toFixed(2)); // Update App-level state
     };
-
-
 
     return (
         <div className="container">
-            {/* Age Input */}
             <div className="form-group">
                 <h2>Age</h2>
                 <input 
@@ -53,7 +45,6 @@ const CalculateMaintenance = () => {
                 />
             </div>
 
-            {/* Sex Toggle */}
             <div className="form-group">
                 <h2>Sex</h2>
                 <div className="toggle-buttons">
@@ -71,7 +62,6 @@ const CalculateMaintenance = () => {
                 </div>
             </div>
 
-            // Height Input
             <div className="form-group">
                 <h2>Height</h2>
                 <div className="toggle-buttons">
@@ -87,7 +77,6 @@ const CalculateMaintenance = () => {
                         </button>
                     ))}
                 </div>
-                {/* Conditionally render height inputs based on selected unit */}
                 {selectedHeightUnit === "Feet" && (
                     <div className="small-inputs">
                         <input
@@ -114,13 +103,12 @@ const CalculateMaintenance = () => {
                             placeholder="Meters"
                             className="input"
                             value={heightFeet}
-                            onChange={(e) => setHeightFeet(e.target.value)} // Use this for meters as well
+                            onChange={(e) => setHeightFeet(e.target.value)}
                         />
                     </div>
                 )}
             </div>
 
-            {/* Weight Input */}
             <div className="form-group">
                 <h2>Weight</h2>
                 <div className="toggle-buttons">
@@ -145,17 +133,15 @@ const CalculateMaintenance = () => {
                 />
             </div>
 
-            {/* Calculate Button */}
             <div className="form-group">
                 <button onClick={calculateMaintenanceCalories} className="calculate-btn">
                     Calculate Maintenance Calories
                 </button>
             </div>
 
-            {/* Display Maintenance Calories */}
-            {maintenanceCalories && (
+            {localMaintenanceCalories && (
                 <div className="result">
-                    <h3>Your Maintenance Calories: {maintenanceCalories} kcal/day</h3>
+                    <h3>Your Maintenance Calories: {localMaintenanceCalories} kcal/day</h3>
                 </div>
             )}
         </div>
