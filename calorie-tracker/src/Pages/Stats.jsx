@@ -1,33 +1,36 @@
-import React, { useState } from 'react';
-import { PieChart, Pie, Cell, ResponsiveContainer, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip } from 'recharts';
-import '../App.css';
+import React, { useState } from 'react'; // Import React and useState hook
+import { PieChart, Pie, Cell, ResponsiveContainer, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip } from 'recharts'; // Importing components from recharts for creating graphs and charts
+import '../App.css'; // Import the CSS file for styling
 
 const Stats = ({ foodData = {}, maintenanceCalories = 2000 }) => {
-  const [selectedView, setSelectedView] = useState('week');
-  
+  const [selectedView, setSelectedView] = useState('week'); // Set the default view to 'week'
+
+  // Function to format the date to 'YYYY-MM-DD'
   const formatDate = (date) => {
     return date.toISOString().split('T')[0];
   };
 
+  // Function to add days to a given date
   const addDays = (date, days) => {
     const newDate = new Date(date);
     newDate.setDate(date.getDate() + days);
     return newDate;
   };
 
+  // Function to get the date range based on selected view (week or month)
   const getDateRange = (view) => {
     const today = new Date();
     const startDate = new Date(today);
-    
+
     if (view === 'week') {
-      startDate.setDate(today.getDate() - today.getDay());
+      startDate.setDate(today.getDate() - today.getDay()); // Set start date to the beginning of the week
       return {
         start: startDate,
-        end: addDays(startDate, 6)
+        end: addDays(startDate, 6) // Set end date to 6 days after the start date
       };
     } else {
-      startDate.setDate(1);
-      const endDate = new Date(today.getFullYear(), today.getMonth() + 1, 0);
+      startDate.setDate(1); // Set start date to the first day of the month
+      const endDate = new Date(today.getFullYear(), today.getMonth() + 1, 0); // Set end date to the last day of the month
       return {
         start: startDate,
         end: endDate
@@ -35,20 +38,22 @@ const Stats = ({ foodData = {}, maintenanceCalories = 2000 }) => {
     }
   };
 
+  // Function to calculate the total calories consumed on a given date
   const calculateDailyTotal = (date) => {
     try {
-      const dateStr = formatDate(date);
-      const dayData = foodData[dateStr] || [];
-      return dayData.reduce((acc, item) => acc + (Number(item.calories) || 0), 0);
+      const dateStr = formatDate(date); // Convert date to string format
+      const dayData = foodData[dateStr] || []; // Get the food data for the given date
+      return dayData.reduce((acc, item) => acc + (Number(item.calories) || 0), 0); // Sum the calories for the day
     } catch (error) {
       console.error('Error calculating daily total:', error);
       return 0;
     }
   };
 
+  // Function to calculate stats for the given date range (week or month)
   const calculateStats = (view) => {
     try {
-      const { start, end } = getDateRange(view);
+      const { start, end } = getDateRange(view); // Get the date range
       let totalCalories = 0;
       let daysOverBudget = 0;
       let daysUnderBudget = 0;
@@ -59,23 +64,23 @@ const Stats = ({ foodData = {}, maintenanceCalories = 2000 }) => {
 
       let currentDate = new Date(start);
       while (currentDate <= end) {
-        const dailyTotal = calculateDailyTotal(currentDate);
+        const dailyTotal = calculateDailyTotal(currentDate); // Get the total calories for the current day
         totalCalories += dailyTotal;
         dayCount++;
-        
-        if (dailyTotal > maintenanceCalories) daysOverBudget++;
-        if (dailyTotal < maintenanceCalories) daysUnderBudget++;
-        
-        maxCalories = Math.max(maxCalories, dailyTotal);
-        minCalories = Math.min(minCalories, dailyTotal || 0);
-        
+
+        if (dailyTotal > maintenanceCalories) daysOverBudget++; // Count days over budget
+        if (dailyTotal < maintenanceCalories) daysUnderBudget++; // Count days under budget
+
+        maxCalories = Math.max(maxCalories, dailyTotal); // Track the maximum calories consumed in a day
+        minCalories = Math.min(minCalories, dailyTotal || 0); // Track the minimum calories consumed in a day
+
         // Add data point for the line graph
         dailyData.push({
           date: formatDate(currentDate),
           calories: dailyTotal
         });
-        
-        currentDate = addDays(currentDate, 1);
+
+        currentDate = addDays(currentDate, 1); // Move to the next day
       }
 
       return {
@@ -83,8 +88,8 @@ const Stats = ({ foodData = {}, maintenanceCalories = 2000 }) => {
         daysOverBudget,
         daysUnderBudget,
         maxCalories,
-        minCalories: minCalories === Infinity ? 0 : minCalories,
-        averageCalories: dayCount > 0 ? totalCalories / dayCount : 0,
+        minCalories: minCalories === Infinity ? 0 : minCalories, // Set minCalories to 0 if no data
+        averageCalories: dayCount > 0 ? totalCalories / dayCount : 0, // Calculate average calories
         dailyData
       };
     } catch (error) {
@@ -101,32 +106,36 @@ const Stats = ({ foodData = {}, maintenanceCalories = 2000 }) => {
     }
   };
 
+  // Get the stats for the selected view (week or month)
   const currentStats = calculateStats(selectedView);
-  const todayTotal = calculateDailyTotal(new Date());
-  const overBudget = Math.max(0, todayTotal - maintenanceCalories);
-  const remainingOrOver = overBudget || (maintenanceCalories - todayTotal);
+  const todayTotal = calculateDailyTotal(new Date()); // Get today's total calories
+  const overBudget = Math.max(0, todayTotal - maintenanceCalories); // Calculate how many calories over budget today
+  const remainingOrOver = overBudget || (maintenanceCalories - todayTotal); // Calculate remaining or over calories
 
+  // Data for the donut chart
   const donutData = [
     { name: 'Consumed', value: todayTotal, color: '#4ade80' },
     { name: 'Remaining', value: remainingOrOver, color: overBudget ? '#ef4444' : '#22c55e' }
   ];
 
+  // If no food data is available, show an error message
   if (!foodData) {
     return <div className="error-message">No food data available</div>;
   }
 
   return (
     <div className="stats-container">
+      {/* Button to switch between weekly and monthly views */}
       <div className="button-container">
         <button
           className={`view-button ${selectedView === 'week' ? 'active' : 'inactive'}`}
-          onClick={() => setSelectedView('week')}
+          onClick={() => setSelectedView('week')} // Switch to weekly view
         >
           Week
         </button>
         <button
           className={`view-button ${selectedView === 'month' ? 'active' : 'inactive'}`}
-          onClick={() => setSelectedView('month')}
+          onClick={() => setSelectedView('month')} // Switch to monthly view
         >
           Month
         </button>

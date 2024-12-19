@@ -21,7 +21,7 @@ The Calorie Tracker application is designed to help users monitor their calorie 
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/your-username/calorie-tracker.git
+   git clone https://github.com/UWO-CS-3307/project-deliverable-2-andrew-mansur.git
    cd calorie-tracker
    ```
 
@@ -31,7 +31,7 @@ The Calorie Tracker application is designed to help users monitor their calorie 
    npm install
    ```
 
-3. Install Recharts for data visualization (if not already installed):
+3. Install Recharts for data visualization:
 
    ```bash
    npm install recharts
