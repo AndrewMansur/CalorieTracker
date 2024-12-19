@@ -14,6 +14,7 @@ The Calorie Tracker application is designed to help users monitor their calorie 
 
 - [Node.js](https://nodejs.org/) (version 14 or later)
 - [npm](https://www.npmjs.com/) (Node Package Manager)
+- [Recharts](https://recharts.org/) (for data visualization)
 
 ## Installation
 
@@ -30,7 +31,7 @@ The Calorie Tracker application is designed to help users monitor their calorie 
    npm install
    ```
 
-3. Install Recharts for data visualization:
+3. Install Recharts for data visualization (if not already installed):
 
    ```bash
    npm install recharts
@@ -53,7 +54,15 @@ The Calorie Tracker application is designed to help users monitor their calorie 
 
 ## Technologies Used
 
-- **React**: For building the user interface.
+- **Recharts**: For data visualization and creating interactive charts to display calorie trends.- **React**: For building the user interface.
 - **Recharts**: For data visualization.
 - **Node.js**: For running the development environment.
 - **CSS**: For styling components.
+
+## License
+
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+
+---
+
+Feel free to contribute to this project by submitting issues or pull requests!
