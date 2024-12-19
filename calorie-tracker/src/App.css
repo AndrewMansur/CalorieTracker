@@ -1,334 +1,341 @@
+/* ---------- FONT IMPORTS ---------- */
+/* Importing fonts from Google Fonts: Chivo, Inter, and Press Start 2P for various styles */
 @import url('https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,100..900;1,100..900&family=Inter:wght@100..900&family=Press+Start+2P&display=swap');
-
 
 /* ---------- HEADER ---------- */
 
-/* Ensure the list is styled for horizontal alignment */
-/* Parent container for the list */
-
+/* Body styling with 'Chivo' font */
 body {
   font-family: 'Chivo';
-  color: rgb(0, 0, 0);
+  color: rgb(0, 0, 0); /* Default text color */
 }
 
+/* Link styling to remove underline and set color */
 a {
   text-decoration: none;
-  color: black;
+  color: black; /* Set link color */
 }
 
+/* Navbar container with flexbox for layout */
 nav {
-  display: flex;              /* Use Flexbox for layout */
+  display: flex; /* Use Flexbox for layout */
   justify-content: space-between; /* Space between logo and nav list */
-  align-items: center;        /* Align items vertically */
-  height: 100px;              /* Adjust height as needed */
-  padding: 0 2rem;            /* Add padding for spacing */
+  align-items: center; /* Align items vertically */
+  height: 100px; /* Set navbar height */
+  padding: 0 2rem; /* Add horizontal padding */
 }
 
+/* Logo image size and aspect ratio */
 .logo img {
-  height: 50px;               /* Adjust size of the logo */
-  width: auto;                /* Maintain aspect ratio */
+  height: 50px; /* Adjust logo height */
+  width: auto;  /* Maintain aspect ratio */
 }
 
+/* Navigation list styling for horizontal layout */
 .nav-list {
-  list-style-type: none;      /* Remove bullets */
-  display: flex;              /* Enable horizontal layout */
-  gap: 5rem;                  /* Add spacing between items */
-  padding: 0;                 /* Remove default padding */
-  margin: 0;                  /* Remove default margin */
+  list-style-type: none; /* Remove default bullets */
+  display: flex; /* Horizontal layout */
+  gap: 5rem; /* Space between list items */
+  padding: 0; /* Remove default padding */
+  margin: 0; /* Remove default margin */
 }
 
-/* Style individual list items if needed */
+/* Individual list items styling */
 .nav-list li {
-  font-size: 1.5rem;          /* Adjust font size */
-  text-transform: capitalize; /* Optional: Capitalize text */
+  font-size: 1.5rem; /* Font size */
+  text-transform: capitalize; /* Capitalize text */
 }
 
-
-
-
+/* Horizontal line styling */
 hr.rounded {
-  border-top: 3px solid #bbb;
-  border-radius: 3px;
-  width: 95%;                 /* Adjust the width (e.g., 50% of the parent container) */
-  margin: 0 auto;
+  border-top: 3px solid #bbb; /* Set top border color */
+  border-radius: 3px; /* Round corners */
+  width: 95%; /* Set line width */
+  margin: 0 auto; /* Center the line */
 }
 
+/* ---------- CALENDAR ---------- */
 
-
-/* ---------- CALENDER ---------- */
-/* Container for the calendar */
+/* Calendar container styling */
 .calendar-container {
   position: relative;
   display: inline-block;
-  margin-top: 5%;
+  margin-top: 5%; /* Add space from top */
 }
 
-/* Button for the calendar icon */
+/* Calendar icon button styling */
 .calendar-icon {
   background: none;
   border: none;
-  cursor: pointer;
-  font-size: 5rem; /* Adjust icon size */
+  cursor: pointer; /* Show pointer cursor on hover */
+  font-size: 5rem; /* Icon size */
   color: black; /* Icon color */
 }
 
-
-
-
-
-
+/* Styling for calorie count display in calendar */
 .calenderCalorieCount {
   display: flex;
-  align-items: center; /* Center items vertically */
-  justify-content: center; /* Default alignment */
+  align-items: center; /* Center vertically */
+  justify-content: center; /* Center horizontally */
   gap: 50rem; /* Space between items */
 }
 
+/* Individual calorie count div styling */
 .calenderCalorieCount div {
   padding: 15px;
-  flex: 1; /* Optional: Make each child take equal space */
-  text-align: center; /* Optional: Align text inside each child */
+  flex: 1; /* Distribute space equally */
+  text-align: center; /* Center text inside div */
 }
 
-
+/* Heading styling */
 h1 {
-  font-size: 4rem; /* Adjust font size */
-  font-weight: 700; /* Adjust font weight */
+  font-size: 4rem; /* Large heading font size */
+  font-weight: 700; /* Bold font weight */
 }
-
-
-
-
-
 
 /* ---------- FOODTABLE ---------- */
+
+/* Table styling */
 table {
-  border-collapse: collapse;
+  border-collapse: collapse; /* Collapse borders */
   margin: 20px auto; /* Center the table horizontally */
-  font-size: 1rem;
-  width: 80%; /* Adjust the width to make it shorter horizontally */
-  max-width: 100rem; /* Optional: Limit the maximum width */
+  font-size: 1rem; /* Font size for table text */
+  width: 80%; /* Table width */
+  max-width: 100rem; /* Max width for responsiveness */
 }
 
+/* Table cell styling */
 th, td {
-  border: 1px solid #dddddd36;
-  padding: 6px; /* Reduce padding to make cells smaller */
+  border: 1px solid #dddddd36; /* Light border color */
+  padding: 6px; /* Padding inside cells */
   text-align: center; /* Center-align text */
 }
 
+/* Input field styling inside table */
 input {
-  width: 80%; /* Reduce input width */
-  padding: 2px; /* Adjust padding to shrink input */
-  border: 1px solid #f3f3f300;
-  border-radius: 4px;
-  text-align: center; /* Optional: Center-align input values */
+  width: 80%; /* Reduce width of input */
+  padding: 2px; /* Reduce padding */
+  border: 1px solid #f3f3f300; /* Invisible border */
+  border-radius: 4px; /* Rounded corners */
+  text-align: center; /* Center text inside input */
 }
 
+/* Button styling for food table */
 button {
-  background-color: #28a745;
-  color: white;
-  border: none;
-  padding: 8px 12px; /* Adjust padding for a smaller button */
-  cursor: pointer;
-  border-radius: 4px;
+  background-color: #28a745; /* Green background */
+  color: white; /* White text color */
+  border: none; /* Remove border */
+  padding: 8px 12px; /* Padding inside button */
+  cursor: pointer; /* Pointer cursor on hover */
+  border-radius: 4px; /* Rounded corners */
 }
 
+/* Button hover effect */
 button:hover {
-  background-color: #218838;
+  background-color: #218838; /* Darker green on hover */
 }
-
-
-
-
-
-
-
-
-
-
 
 /* ---------- PROFILE ---------- */
-/* General container styling */
+
+/* General container styling for profile */
 .container {
-  font-family: Arial, sans-serif;
-  padding: 20px;
+  font-family: Arial, sans-serif; /* Font family */
+  padding: 20px; /* Padding around container */
 }
 
 /* Form group styling */
 .form-group {
-  margin-bottom: 20px;
+  margin-bottom: 20px; /* Space between form elements */
 }
 
-/* Heading styling */
+/* Heading styling in form group */
 .form-group h2 {
-  font-size: 1.5rem;
-  margin-bottom: 10px;
+  font-size: 1.5rem; /* Heading font size */
+  margin-bottom: 10px; /* Space below heading */
 }
 
-/* Input styling */
+/* Input field styling */
 .input {
-  width: 100%;
-  padding: 10px;
-  margin-bottom: 10px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
-  font-size: 1rem;
+  width: 100%; /* Full width inputs */
+  padding: 10px; /* Padding inside input */
+  margin-bottom: 10px; /* Space below input */
+  border: 1px solid #ccc; /* Border color */
+  border-radius: 5px; /* Rounded corners */
+  font-size: 1rem; /* Font size for inputs */
 }
 
-/* Toggle buttons container */
+/* Toggle button container for switching views */
 .toggle-buttons {
   display: flex;
 }
 
 /* Toggle button styling */
 .toggle-btn {
-  flex: 1;
-  padding: 10px;
-  margin-right: 10px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
-  font-size: 1rem;
-  cursor: pointer;
-  background-color: white;
-  color: black;
-  transition: background-color 0.3s, color 0.3s;
+  flex: 1; /* Equal width for each button */
+  padding: 10px; /* Button padding */
+  margin-right: 10px; /* Space between buttons */
+  border: 1px solid #ccc; /* Border color */
+  border-radius: 5px; /* Rounded corners */
+  font-size: 1rem; /* Font size */
+  cursor: pointer; /* Pointer cursor on hover */
+  background-color: white; /* White background */
+  color: black; /* Black text color */
+  transition: background-color 0.3s, color 0.3s; /* Smooth transition for background and text color */
 }
 
+/* Remove margin from last toggle button */
 .toggle-btn:last-child {
   margin-right: 0;
 }
 
-/* Active button styling */
+/* Active toggle button styling */
 .toggle-btn.active {
-  background-color: #218838;
-  color: white;
+  background-color: #218838; /* Green background */
+  color: white; /* White text color */
 }
 
-/* Small inputs styling */
+/* Small input fields container styling */
 .small-inputs {
   display: flex;
 }
 
+/* Small input fields styling */
 .small-inputs .input {
-  margin-right: 10px;
-  flex: 1;
+  margin-right: 10px; /* Space between small inputs */
+  flex: 1; /* Equal space for inputs */
 }
 
+/* Remove margin from the last small input */
 .small-inputs .input:last-child {
   margin-right: 0;
 }
 
-
-
-
-
-
 /* ---------- STATS ---------- */
+
+/* Container for stats page */
 .stats-container {
-  padding: 24px;
+  padding: 24px; /* Padding around stats container */
 }
 
+/* Button container for stats page */
 .button-container {
-  display: flex;
-  gap: 16px;
-  margin-bottom: 24px;
+  display: flex; /* Flex layout */
+  gap: 16px; /* Space between buttons */
+  margin-bottom: 24px; /* Space below button container */
 }
 
+/* View button styling */
 .view-button {
-  padding: 8px 16px;
-  border-radius: 4px;
-  border: none;
-  cursor: pointer;
+  padding: 8px 16px; /* Button padding */
+  border-radius: 4px; /* Rounded corners */
+  border: none; /* Remove border */
+  cursor: pointer; /* Pointer cursor on hover */
 }
 
+/* Active view button styling */
 .view-button.active {
-  background-color: #3b82f6;
-  color: white;
+  background-color: #3b82f6; /* Blue background */
+  color: white; /* White text */
 }
 
+/* Inactive view button styling */
 .view-button.inactive {
-  background-color: #e5e7eb;
+  background-color: #e5e7eb; /* Light gray background */
 }
 
+/* Grid layout for stats */
 .stats-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 24px;
-  margin-bottom: 24px;
+  display: grid; /* Grid layout */
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Responsive grid */
+  gap: 24px; /* Space between grid items */
+  margin-bottom: 24px; /* Space below grid */
 }
 
+/* Card container for each stat */
 .stats-card {
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
-  overflow: hidden;
+  border: 1px solid #e5e7eb; /* Light gray border */
+  border-radius: 8px; /* Rounded corners */
+  overflow: hidden; /* Prevent overflow */
 }
 
+/* Card header styling */
 .card-header {
-  padding: 16px;
-  border-bottom: 1px solid #e5e7eb;
+  padding: 16px; /* Padding inside card header */
+  border-bottom: 1px solid #e5e7eb; /* Bottom border */
 }
 
+/* Card title styling */
 .card-title {
-  margin: 0;
-  font-size: 1.25rem;
-  font-weight: bold;
+  margin: 0; /* Remove margin */
+  font-size: 1.25rem; /* Font size */
+  font-weight: bold; /* Bold text */
 }
 
+/* Card content styling */
 .card-content {
-  padding: 16px;
+  padding: 16px; /* Padding inside card */
 }
 
+/* Donut chart container styling */
 .donut-container {
-  height: 256px;
-  position: relative;
+  height: 256px; /* Set height */
+  position: relative; /* Allow positioning of the center */
 }
 
+/* Donut chart center content */
 .donut-center {
   position: absolute;
-  inset: 0;
+  inset: 0; /* Fill the container */
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column; /* Stack items */
+  align-items: center; /* Center content */
+  justify-content: center; /* Center content */
 }
 
+/* Donut chart value styling */
 .donut-value {
-  font-size: 1.875rem;
-  font-weight: bold;
+  font-size: 1.875rem; /* Font size for value */
+  font-weight: bold; /* Bold text */
 }
 
+/* Donut chart label styling */
 .donut-label {
-  font-size: 0.875rem;
-  color: #6b7280;
+  font-size: 0.875rem; /* Font size for label */
+  color: #6b7280; /* Gray color */
 }
 
+/* Metrics grid styling */
 .metrics-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  display: grid; /* Grid layout */
+  grid-template-columns: 1fr 1fr; /* Two columns */
+  gap: 16px; /* Space between grid items */
 }
 
+/* Label styling for stats */
 .stat-label {
-  font-size: 0.875rem;
-  color: #6b7280;
-  margin: 0 0 4px 0;
+  font-size: 0.875rem; /* Font size for labels */
+  color: #6b7280; /* Gray color */
+  margin: 0 0 4px 0; /* Space below labels */
 }
 
+/* Value styling for stats */
 .stat-value {
-  font-size: 1.25rem;
-  font-weight: bold;
-  margin: 0;
+  font-size: 1.25rem; /* Font size for values */
+  font-weight: bold; /* Bold text */
+  margin: 0; /* Remove margin */
 }
 
+/* Graph container styling */
 .graph-container {
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
-  padding: 16px;
-  margin-top: 24px;
+  border: 1px solid #e5e7eb; /* Light border */
+  border-radius: 8px; /* Rounded corners */
+  padding: 16px; /* Padding inside container */
+  margin-top: 24px; /* Space from top */
 }
 
+/* Error message styling */
 .error-message {
-  padding: 16px;
-  color: #ef4444;
-  text-align: center;
+  padding: 16px; /* Padding around message */
+  color: #ef4444; /* Red color */
+  text-align: center; /* Center-align text */
 }
